@@ -6,9 +6,9 @@ import { parseArgs } from "node:util";
 import * as p from "@clack/prompts";
 import { runTemplate } from "bingo";
 import { validateProjectName } from "./merge.ts";
-import { backends, template } from "./template.ts";
+import { template } from "./template.ts";
 
-const usage = `Usage: create [project-name] [--backend <${Object.keys(backends).join("|")}>] [--git | --no-git]`;
+const usage = "Usage: create [project-name] [--git | --no-git]";
 
 function fail(message: string): never {
   p.cancel(message);
@@ -24,7 +24,6 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   allowNegative: true,
   options: {
-    backend: { type: "string" },
     git: { type: "boolean" },
     help: { type: "boolean", short: "h" },
     // Vite+ can append this for Bingo generators. aa-stack always runs Bingo offline.
@@ -51,23 +50,6 @@ const name =
 const project = template.options.name.safeParse(name);
 if (!project.success) fail(project.error.issues[0].message);
 
-const selection =
-  values.backend ??
-  orCancel<string>(
-    await p.select({
-      message: "Backend",
-      options: Object.entries(backends).map(([value, { label, hint, ready }]) => ({
-        value,
-        label,
-        hint,
-        disabled: !ready,
-      })),
-    }),
-  );
-const selectedBackend = template.options.backend.safeParse(selection);
-if (!selectedBackend.success) fail(selectedBackend.error.issues[0].message);
-const backend = selectedBackend.data;
-
 const git = values.git ?? orCancel(await p.confirm({ message: "Initialize a git repository?" }));
 
 const targetDir = resolve(project.data);
@@ -80,7 +62,7 @@ const creation = await runTemplate(template, {
   directory: targetDir,
   mode: "setup",
   offline: true,
-  options: { backend, name: projectName },
+  options: { name: projectName },
 });
 
 if (git) {
@@ -95,4 +77,4 @@ p.note(
   [`cd ${relative(process.cwd(), targetDir) || "."}`, ...(creation.suggestions ?? [])].join("\n"),
   "Next steps",
 );
-p.outro(`Created ${projectName} with the ${backends[backend].label} backend.`);
+p.outro(`Created ${projectName}.`);
