@@ -18,7 +18,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "catalog:",
     "drizzle-kit": "catalog:",
     "pino-pretty": "catalog:"
   }
