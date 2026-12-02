@@ -59,4 +59,4 @@ pnpm dlx shadcn@latest add dialog
 
 ## Editors and agents
 
-`vp create` asks which editor and coding agents you use and writes their settings and instruction files (`--editor`, `--agent`).
+`vp create` asks which editor you use and writes its settings (`--editor`). `AGENTS.md` tells coding agents how to work with Vite+ in this repo.
