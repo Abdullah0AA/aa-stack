@@ -5,21 +5,11 @@
   "type": "module",
   "scripts": {
     "ready": "vp check && vp run -r build",
-    "dev": "vp run web#dev",
-    "prepare": "vp config"
+    "dev": "vp run web#dev"
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "catalog:",
-    "@tanstack/intent": "catalog:",
-    "vite": "catalog:",
-    "vite-plus": "catalog:"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.21.0",
-      "onFail": "download"
-    }
+    "@tanstack/intent": "catalog:"
   },
   "engines": {
     "node": ">=26.0.0"

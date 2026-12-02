@@ -7,9 +7,6 @@ const queryRecommendedRules = Object.assign(
 );
 
 export default defineConfig({
-  staged: {
-    "*": "vp check --no-error-on-unmatched-pattern",
-  },
   fmt: { ignorePatterns: ["**/routeTree.gen.ts", "apps/api/drizzle/**"] },
   lint: {
     ignorePatterns: ["**/routeTree.gen.ts"],

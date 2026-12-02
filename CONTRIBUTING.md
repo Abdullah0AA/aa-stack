@@ -6,7 +6,7 @@ The CLI lives in `src/` and the files it copies live in `templates/`.
 vp install
 vp check
 vp test
-vp run test:templates   # generate a project in a temp dir, then vp install + vp check it
+vp run test:templates   # generate a project in a temp dir, migrate it onto Vite+ like vp create does, then vp install + vp check it
 ```
 
 ## Releasing
