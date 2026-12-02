@@ -1,6 +1,6 @@
 {
   "name": "create-aa-stack",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Opinionated full-stack starter with end-to-end type safety: Vite+, React, shadcn/ui, Hono RPC, Drizzle.",
   "homepage": "https://github.com/Abdullah0AA/aa-stack#readme",
   "bugs": "https://github.com/Abdullah0AA/aa-stack/issues",
