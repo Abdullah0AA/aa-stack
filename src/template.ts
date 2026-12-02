@@ -26,7 +26,7 @@ export const template = createTemplate({
     if (!Array.isArray(manifest)) throw new Error("Template package.json is missing.");
     return {
       files: { ...files, "package.json": withPackageName(manifest[0], name) },
-      suggestions: ["vp install", "vp run dev:full"],
+      suggestions: ["vp run dev:full"],
     };
   },
 });

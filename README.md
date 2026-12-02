@@ -13,7 +13,6 @@ Requires [Vite+](https://viteplus.dev).
 ```bash
 vp create aa-stack -- my-app
 cd my-app
-vp install
 vp run dev:full
 ```
 

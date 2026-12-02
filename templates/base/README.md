@@ -59,4 +59,4 @@ pnpm dlx shadcn@latest add dialog
 
 ## Editors and agents
 
-`.vscode` and `.zed` set Oxc as the formatter and linter. `AGENTS.md` tells coding agents how to work with Vite+ in this repo.
+`vp create` writes editor settings for the editor you pick (`--editor`). `.vscode/settings.json` also marks the generated `routeTree.gen.ts` read-only. `AGENTS.md` tells coding agents how to work with Vite+ in this repo.
